@@ -325,6 +325,10 @@ class WorkerCoordinator: NSObject, LocalProcessTerminalViewDelegate {
             guard let self = self else { return }
             self.worker.status = .starting
 
+            // Clear terminal buffer before (re)starting so old sessions don't stack
+            let terminal = view.getTerminal()
+            terminal.resetToInitialState()
+
             view.startProcess(
                 executable: Config.claudeBinary,
                 args: Config.buildArgs(),
